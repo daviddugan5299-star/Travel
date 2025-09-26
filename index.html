@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Adventures - Your Journey Starts Here</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom aesthetics -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1d4ed8', // Blue 600
+                        'secondary': '#f97316', // Orange 500
+                        'dark-bg': '#0f172a', // Slate 900
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Smooth scrolling when navigating to sections within a page view */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Header & Navigation (Always visible) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <!-- Logo/Agency Name (Links to Home) -->
+            <a href="javascript:void(0)" onclick="showPage('home')" class="text-3xl font-extrabold text-primary flex items-center cursor-pointer">
+                <svg class="w-8 h-8 mr-2 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                Wanderlust
+            </a>
+
+            <!-- Primary CTA Button (Prominent) -->
+            <a href="tel:+18882810724" class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-base font-bold rounded-full shadow-xl text-white bg-secondary hover:bg-orange-600 transition duration-300 transform hover:scale-105">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                Call Us Now: (888) 281-0724
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper for Page Views -->
+    <main id="app-container">
+        
+        <!-- ########################################## -->
+        <!-- 1. HOME PAGE VIEW (DEFAULT) -->
+        <!-- ########################################## -->
+        <div id="page-home" class="page-view">
+            <!-- Hero Section -->
+            <section class="bg-dark-bg text-white py-20 sm:py-32 relative overflow-hidden">
+                <!-- Background element for visual appeal -->
+                <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://placehold.co/1920x1080/0f172a/ffffff?text=+Adventure+Scene+')"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center">
+                        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">
+                            Escape the Ordinary. Explore the World.
+                        </h1>
+                        <p class="text-xl sm:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                            Crafting tailor-made, unforgettable luxury and adventure travel experiences since 2005.
+                        </p>
+
+                        <!-- Secondary CTA / Booking Link -->
+                        <a href="#services-section" class="inline-block px-10 py-4 text-lg font-semibold rounded-full shadow-2xl text-dark-bg bg-primary hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            Start Planning Your Trip
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Home Section: Quick About Preview (Renamed ID) -->
+            <section id="about-preview" class="py-16 bg-white border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <!-- Image/Placeholder -->
+                        <div class="rounded-xl overflow-hidden shadow-2xl">
+                            <img src="https://placehold.co/600x400/1d4ed8/ffffff?text=Our+Team" alt="Wanderlust Adventures Team" class="w-full h-auto object-cover">
+                        </div>
+                        
+                        <!-- Content -->
+                        <div>
+                            <span class="text-sm font-semibold uppercase text-secondary">Our Story & Mission</span>
+                            <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">More Than Just Travel Agents</h2>
+                            <p class="text-lg text-gray-600 mb-6">
+                                We are passionate explorers who believe travel is a powerful tool for personal growth and connection. Founded in 2005, Wanderlust Adventures was built on the principle that every journey should be as unique as the traveler taking it.
+                            </p>
+                            <p class="text-gray-600">
+                                Our specialized team uses decades of experience and global connections to secure experiences, accommodations, and pricing that you simply won't find on your own.
+                            </p>
+                            <a href="javascript:void(0)" onclick="showPage('about')" class="mt-6 inline-block text-primary font-semibold hover:text-secondary transition duration-200">
+                                Read Our Full Story &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section (Renamed ID) -->
+            <section id="services-section" class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Expertise</h2>
+                        <p class="text-xl text-gray-600">From pristine beaches to mountain peaks, we handle every detail.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Service Card 1 -->
+                        <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-primary hover:shadow-primary/50 transition duration-300">
+                            <svg class="w-10 h-10 text-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m-8-4v10l8 4m8-10v10l-8 4"></path></svg>
+                            <h3 class="text-2xl font-semibold mb-3">Custom Itineraries</h3>
+                            <p class="text-gray-600">Perfectly tailored trips based on your passions, pace, and preferences. You dream it, we build it.</p>
+                        </div>
+
+                        <!-- Service Card 2 -->
+                        <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-secondary hover:shadow-secondary/50 transition duration-300">
+                            <svg class="w-10 h-10 text-secondary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m12.43 0a8 8 0 10-12.43 0m12.43 0H20a2 2 0 012 2v2a2 2 0 01-2 2h-2v-4h-2m-6-6h-2m-2 0H4a2 2 0 00-2 2v2a2 2 0 002 2h2v-4h2m6 0h2m-2 0H4a2 2 0 00-2 2v2a2 2 0 002 2h2v-4h2"></path></svg>
+                            <h3 class="text-2xl font-semibold mb-3">Luxury & Comfort</h3>
+                            <p class="text-gray-600">Access to exclusive resorts, private villas, and premium flight options for seamless, high-end travel.</p>
+                        </div>
+
+                        <!-- Service Card 3 -->
+                        <div class="bg-white p-6 rounded-xl shadow-2xl border-t-4 border-indigo-500 hover:shadow-indigo-500/50 transition duration-300">
+                            <svg class="w-10 h-10 text-indigo-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <h3 class="text-2xl font-semibold mb-3">24/7 Support</h3>
+                            <p class="text-gray-600">Peace of mind knowing our team is available around the clock to assist you, no matter where you are.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonial/Trust Section -->
+            <section class="bg-primary/90 py-16">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold text-white mb-6">What Our Travelers Say</h2>
+                    <blockquote class="text-2xl font-medium text-white italic">
+                        "Wanderlust Adventures turned our honeymoon into a fairy tale. Flawless planning and incredible value. We're clients for life!"
+                    </blockquote>
+                    <p class="mt-4 text-lg font-semibold text-white">- Emily & David S., Santorini</p>
+                </div>
+            </section>
+            
+            <!-- Travel Inspiration Blog Preview Section -->
+            <section id="blog-section" class="py-16 bg-white border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-bold text-gray-900 mb-4">Travel Inspiration</h2>
+                        <p class="text-xl text-gray-600">Read the latest tips, guides, and hidden gems from our experts.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Blog Post 1 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                            <img src="https://placehold.co/600x300/f97316/ffffff?text=Bali+Guide" alt="Bali Beach" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="text-sm font-semibold text-primary">DESTINATION GUIDE</span>
+                                <h3 class="text-xl font-bold mt-1 mb-3">The Ultimate 7-Day Bali Itinerary</h3>
+                                <a href="#blog-section" class="text-secondary hover:text-orange-600 font-medium">Read More &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Blog Post 2 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                            <img src="https://placehold.co/600x300/1d4ed8/ffffff?text=Packing+Tips" alt="Packed Suitcase" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="text-sm font-semibold text-primary">TRAVEL TIPS</span>
+                                <h3 class="text-xl font-bold mt-1 mb-3">10 Must-Have Items for Every Long-Haul Flight</h3>
+                                <a href="#blog-section" class="text-secondary hover:text-orange-600 font-medium">Read More &rarr;</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 3 -->
+                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                            <img src="https://placehold.co/600x300/0f172a/ffffff?text=Local+Food" alt="Local Market Food" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="text-sm font-semibold text-primary">CULINARY JOURNEY</span>
+                                <h3 class="text-xl font-bold mt-1 mb-3">Tasting Rome: A Guide to Authentic Italian Street Food</h3>
+                                <a href="#blog-section" class="text-secondary hover:text-orange-600 font-medium">Read More &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-10">
+                        <a href="#blog-section" class="inline-block px-8 py-3 text-lg font-semibold rounded-full shadow-md text-white bg-primary hover:bg-blue-700 transition duration-300">
+                            View All Articles
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact CTA Section (Repeat CTA) -->
+            <section class="py-16 bg-gray-100">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Ready to Plan Your Next Great Adventure?</h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Speak directly with one of our certified travel specialists for personalized advice and planning.
+                    </p>
+
+                    <a href="javascript:void(0)" onclick="showPage('contact')" class="inline-flex items-center justify-center px-12 py-4 text-xl font-bold rounded-full shadow-2xl text-white bg-secondary hover:bg-orange-600 transition duration-300 transform hover:scale-105 ring-4 ring-secondary/50">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        Get In Touch
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ########################################## -->
+        <!-- 2. ABOUT PAGE VIEW -->
+        <!-- ########################################## -->
+        <div id="page-about" class="page-view hidden">
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-5xl font-extrabold text-primary mb-6 border-b pb-4">Our Journey: The Wanderlust Story</h1>
+
+                    <!-- Section 1: Philosophy -->
+                    <div class="mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <svg class="w-8 h-8 text-secondary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18v-8m0 0V3"></path></svg>
+                            Our Philosophy: Travel as a Transformation
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <p class="text-lg text-gray-700">
+                                Wanderlust Adventures was founded on the belief that the greatest luxury is **authentic experience**. We don't just book flights and hotels; we curate moments that challenge, inspire, and connect you deeply with the destinations you visit. Our focus is on sustainable, high-value journeys that leave a positive impact on both the traveler and the local community. We eliminate the stress of planning so you can focus purely on the adventure.
+                            </p>
+                            <img src="https://placehold.co/600x350/f97316/ffffff?text=Inspiring+Landscape" alt="Mountain view" class="rounded-xl shadow-lg object-cover">
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Meet the Founders & Experts -->
+                    <div class="mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center">
+                            <svg class="w-8 h-8 text-secondary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            Our Team of Global Specialists
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                            <!-- Expert 1 -->
+                            <div class="p-6 bg-gray-100 rounded-xl shadow-inner">
+                                <img src="https://placehold.co/150x150/1d4ed8/ffffff?text=S+A" alt="Sarah Anderson" class="mx-auto rounded-full w-24 h-24 mb-4 object-cover">
+                                <p class="font-bold text-lg">Sarah Anderson</p>
+                                <p class="text-secondary text-sm mb-2">CEO & European Curator</p>
+                                <p class="text-gray-600 text-sm">Specializing in Mediterranean yacht charters and custom Alpine ski adventures.</p>
+                            </div>
+                            <!-- Expert 2 -->
+                            <div class="p-6 bg-gray-100 rounded-xl shadow-inner">
+                                <img src="https://placehold.co/150x150/f97316/ffffff?text=J+K" alt="Javier Kim" class="mx-auto rounded-full w-24 h-24 mb-4 object-cover">
+                                <p class="font-bold text-lg">Javier Kim</p>
+                                <p class="text-secondary text-sm mb-2">Head of Asia Pacific Expeditions</p>
+                                <p class="text-gray-600 text-sm">Expert in Japan's cultural routes and remote Southeast Asian island hopping.</p>
+                            </div>
+                            <!-- Expert 3 -->
+                            <div class="p-6 bg-gray-100 rounded-xl shadow-inner">
+                                <img src="https://placehold.co/150x150/0f172a/ffffff?text=L+G" alt="Lila Green" class="mx-auto rounded-full w-24 h-24 mb-4 object-cover">
+                                <p class="font-bold text-lg">Lila Green</p>
+                                <p class="text-secondary text-sm mb-2">Wildlife & Safari Planner</p>
+                                <p class="text-gray-600 text-sm">Your go-to expert for luxury tented safaris across East and Southern Africa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: Values -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                            <svg class="w-8 h-8 text-secondary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.103a2.007 2.007 0 00-2.007 0l-7.792 4.103-7.792-4.103a2.007 2.007 0 00-2.007 0 1.996 1.996 0 00-1.042 1.74l.95 5.567a2.004 2.004 0 002.138 1.742l15.688 0a2.004 2.004 0 002.138-1.742l.95-5.567a1.996 1.996 0 00-1.042-1.74z"></path></svg>
+                            Our Core Values
+                        </h2>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700 ml-4">
+                            <li>**Integrity:** Transparent pricing and honest advice in every consultation.</li>
+                            <li>**Excellence:** Meticulous planning and access to the highest quality services worldwide.</li>
+                            <li>**Sustainability:** A commitment to reducing our environmental footprint and supporting ethical tourism.</li>
+                            <li>**Personalization:** Every itinerary is handcrafted; you will never receive a cookie-cutter package.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ########################################## -->
+        <!-- 3. PRIVACY POLICY PAGE VIEW -->
+        <!-- ########################################## -->
+        <div id="page-privacy" class="page-view hidden">
+            <section class="py-20 bg-gray-50 border-t border-gray-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-4">Wanderlust Privacy Policy</h1>
+                        <p class="text-lg text-gray-600">Last Updated: September 26, 2025</p>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-xl">
+                        <h3 class="text-2xl font-semibold text-primary mb-4">1. Information We Collect</h3>
+                        <p class="text-gray-700 mb-6">
+                            We collect information that you voluntarily provide to us when expressing an interest in obtaining information about us or our products and services (e.g., name, contact details). We also automatically collect some information when you visit the Website, like your IP address and browser type, to improve your user experience and for security purposes.
+                        </p>
+
+                        <h3 class="text-2xl font-semibold text-primary mb-4">2. Use of Your Information</h3>
+                        <p class="text-gray-700 mb-6">
+                            We use your personal information to fulfill travel bookings, process payments, communicate with you regarding your itinerary, and provide support. We may also use it to send you marketing communications about new destinations or special offers, which you can opt out of at any time.
+                        </p>
+
+                        <h3 class="text-2xl font-semibold text-primary mb-4">3. Disclosure of Your Information</h3>
+                        <p class="text-gray-700 mb-6">
+                            To deliver our services, we share necessary information with travel partners, including airlines, hotels, and tour operators. We ensure all partners adhere to strict data protection standards. We will only disclose information if required by law or to protect the rights, property, and safety of Wanderlust Adventures or our clients.
+                        </p>
+                        
+                        <p class="text-sm text-gray-500 mt-8 italic">
+                            By using our Website, you consent to the collection and use of your information as described in this privacy policy. If you have any questions, please contact us.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- ########################################## -->
+        <!-- 4. CONTACT PAGE VIEW (For links pointing to contact) -->
+        <!-- ########################################## -->
+        <div id="page-contact" class="page-view hidden">
+             <section class="py-20 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-5xl font-extrabold text-primary mb-6 border-b pb-4">Get In Touch</h1>
+                    <p class="text-xl text-gray-700 mb-12">We're here to help you start your journey. Choose the best way to contact our specialists.</p>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Phone -->
+                        <div class="bg-gray-100 p-6 rounded-xl shadow-lg border-t-4 border-secondary">
+                            <svg class="w-10 h-10 text-secondary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <h3 class="font-bold text-xl mb-2">Call Our Experts</h3>
+                            <p class="text-lg font-semibold text-gray-800">(888) 281-0724</p>
+                            <p class="text-sm text-gray-600 mt-1">Available 24/7 for urgent assistance.</p>
+                            <a href="tel:+18882810724" class="mt-4 inline-block text-primary hover:text-secondary font-medium">Call Now</a>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="bg-gray-100 p-6 rounded-xl shadow-lg border-t-4 border-primary">
+                            <svg class="w-10 h-10 text-primary mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-2-3a2 2 0 00-2-2H5a2 2 0 00-2 2v2l9 6 9-6V5z"></path></svg>
+                            <h3 class="font-bold text-xl mb-2">Send an Inquiry</h3>
+                            <p class="text-lg font-semibold text-gray-800">info@wanderlust.com</p>
+                            <p class="text-sm text-gray-600 mt-1">For general questions and booking requests.</p>
+                            <a href="mailto:info@wanderlust.com" class="mt-4 inline-block text-secondary hover:text-primary font-medium">Email Us</a>
+                        </div>
+                        
+                        <!-- Office -->
+                        <div class="bg-gray-100 p-6 rounded-xl shadow-lg border-t-4 border-indigo-500">
+                             <svg class="w-10 h-10 text-indigo-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m12.43 0a8 8 0 10-12.43 0m12.43 0H20a2 2 0 012 2v2a2 2 0 01-2 2h-2v-4h-2m-6-6h-2m-2 0H4a2 2 0 00-2 2v2a2 2 0 002 2h2v-4h2m6 0h2m-2 0H4a2 2 0 00-2 2v2a2 2 0 002 2h2v-4h2"></path></svg>
+                            <h3 class="font-bold text-xl mb-2">Our Office</h3>
+                            <p class="text-lg font-semibold text-gray-800">123 Global Way</p>
+                            <p class="text-sm text-gray-600 mt-1">Travel City, CA 90210 (Appointments only)</p>
+                            <a href="javascript:void(0)" onclick="showPage('contact')" class="mt-4 inline-block text-primary hover:text-secondary font-medium">Get Directions</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+    </main>
+
+    <!-- Footer (Always visible) -->
+    <footer class="bg-dark-bg text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- About -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-primary">Wanderlust</h4>
+                    <p class="text-gray-400 text-sm">Dedicated to designing journeys that inspire, connect, and transform. We make travel seamless and spectacular.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" onclick="showPage('about')" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('home', 'services-section')" class="text-gray-400 hover:text-white transition">Destinations</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('home', 'blog-section')" class="text-gray-400 hover:text-white transition">Travel Blog</a></li>
+                        <li><a href="javascript:void(0)" onclick="showPage('privacy')" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contact</h4>
+                    <p class="text-gray-400">Email: info@wanderlustadventures.com</p>
+                    <p class="text-gray-400">Phone: <a href="tel:+18882810724" class="text-secondary hover:underline font-semibold">(888) 281-0724</a></p>
+                    <p class="text-gray-400">Address: 123 Global Way, Travel City, CA 90210</p>
+                </div>
+
+                <!-- Social Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.258 1H2.346C1.507 1 1 1.507 1 2.346v19.916C1 22.493 1.507 23 2.346 23h19.912c.839 0 1.507-.507 1.507-1.346V2.346C23.765 1.507 23.258 1 22.258 1zM7 19h-3V8h3v11zM5.5 6.5C4.672 6.5 4 5.828 4 5s.672-1.5 1.5-1.5S7 4.172 7 5s-.672 1.5-1.5 1.5zm16 12.5h-3V14c0-1.03-.018-2.355-1.432-2.355-1.432 0-1.65 1.118-1.65 2.274V19h-3V8h3v1.765h.04c.49-.93 1.685-1.782 3.39-1.782 3.633 0 4.305 2.38 4.305 5.485V19z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.656 9.123 8.438 9.879V15h-3v-4h3V8.891c0-3.007 1.792-4.66 4.536-4.66 1.303 0 2.413.232 2.747.336v3.189h-2.007c-1.57 0-1.875.748-1.875 1.84v2.449h3.328l-.532 4h-2.796v6.879C18.344 21.123 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 1.2c-.7-.1-1.3-.1-1.8-.1-2 0-3.5.5-4.8 1.5-1 1-1.6 2.5-1.6 4.7 0 1.6.4 3.1 1 4.5-.4 1-.8 1.9-1.3 2.8-.2.4-.4.7-.6 1.1-.3.5-.6 1-.8 1.4-.4.7-.6 1.2-.6 1.5 0 .2.2.4.4.4.1 0 .3-.1.4-.2.4-.2.9-.4 1.5-.7.5-.2 1.2-.5 2-.8 1-.5 2.2-.9 3.5-1.2.9-.2 1.7-.3 2.5-.3 4.2 0 7.8-3.4 7.8-7.7 0-4.3-3.5-7.8-7.8-7.8zm0 13c-1.2 0-2.3.2-3.3.6-.8.3-1.6.6-2.4 1-.7.3-1.3.6-1.9.9-.6.3-1.1.6-1.6.8-.2.1-.4.2-.6.3-.1.1-.2.2-.3.3-.1.1-.2.2-.3.3-.1.1-.1.2-.1.3-.1.1-.1.2-.1.3 0 .1 0 .2.1.3.1.1.2.2.3.3.1.1.2.2.3.3.1.1.2.1.3.2.1 0 .2.1.3.1.1 0 .2 0 .3 0 .2 0 .4-.1.6-.2.4-.2.8-.4 1.3-.7.5-.2 1-.4 1.6-.6.8-.3 1.6-.6 2.4-.9 1-.4 2.1-.7 3.3-.7 3.3 0 6 2.7 6 6s-2.7 6-6 6z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-center text-sm text-gray-500 pt-4">
+                &copy; 2025 Wanderlust Adventures. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        /**
+         * Simple SPA navigation function to show/hide different page views.
+         * @param {string} pageId - The ID of the page view to show (e.g., 'home', 'about', 'privacy').
+         * @param {string} [sectionId] - Optional section ID to scroll to after showing the page.
+         */
+        function showPage(pageId, sectionId = null) {
+            // Find all page views
+            const pages = document.querySelectorAll('.page-view');
+            
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Show the requested page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Scroll to the top of the content area
+            window.scrollTo(0, 0);
+
+            // If a section ID is provided (only relevant for the home page sections)
+            if (sectionId && pageId === 'home') {
+                // Use a slight delay to ensure the page renders before scrolling
+                setTimeout(() => {
+                    const targetSection = document.getElementById(sectionId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView();
+                    }
+                }, 100);
+            }
+        }
+
+        // Initialize by showing the home page on load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+
+</body>
+</html>
